@@ -2,6 +2,7 @@
 
 import {useState} from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import {INITIAL_ARTICLES, TOPICS} from "@/lib/mockData";
 
@@ -53,9 +54,9 @@ export default function HomePage() {
                             <span className="text-slate-500">{leadStory.readTime}</span>
                         </div>
 
-                        <h1 className="mt-2.5 text-2xl font-extrabold leading-[1.18] tracking-tight text-slate-900 transition group-hover:text-[#23787B] sm:text-4xl">
+                        <h2 className="mt-2.5 text-xl font-extrabold leading-[1.18] tracking-tight text-slate-900 transition group-hover:text-[#23787B] text-slate-900">
                             <Link href={`/article/${leadStory.slug}`}>{leadStory.title}</Link>
-                        </h1>
+                        </h2>
 
                         <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">{leadStory.summary}</p>
 
@@ -221,9 +222,14 @@ export default function HomePage() {
             <footer id="subscribe" className="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
                     <div>
-                        <span className="text-sm font-extrabold text-[#23787B]">ZEN</span>
-                        <span className="text-sm font-extrabold text-[#7CB342]">NEST</span>
-                        <span className="ml-2 text-slate-400">• Wings to Wisdom &amp; Wellness</span>
+                        <Image
+                            src="/images/top-logo.jpg"
+                            alt="Zennest - Wings to Wisdom & Wellness"
+                            width={100}
+                            height={40}
+                            priority
+                            className="h-15 w-auto object-contain"
+                        />
                     </div>
                     <p>© 2027 Zennest Digital Publication. All rights reserved.</p>
                 </div>

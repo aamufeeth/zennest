@@ -2,28 +2,37 @@
 
 import {useState} from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Navbar() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
     return (
         <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
             <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-                {/* Brand Logo */}
-                <Link href="/" className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#23787B] text-[#23787B] font-bold">
-                        Z
-                    </div>
-                    <div>
-                        <span className="text-xl font-extrabold tracking-tight text-[#23787B]">ZEN</span>
-                        <span className="text-xl font-extrabold tracking-tight text-[#7CB342]">NEST</span>
-                    </div>
+                <Link href="/" className="flex items-center gap-1">
+                    <Image
+                        src="/images/top-logo.jpg"
+                        alt="Zennest - Wings to Wisdom & Wellness"
+                        width={160}
+                        height={44}
+                        priority
+                        className="h-19 w-auto object-contain"
+                    />
                 </Link>
-
-                {/* Desktop Links */}
                 <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-                    <Link href="/" className="hover:text-[#23787B] transition">
-                        Latest Issues
+                    <Link
+                        href="/"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F3F7F6]"
+                    >
+                        About Us
+                    </Link>
+                    <Link
+                        href="/"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F3F7F6]"
+                    >
+                        Policy
                     </Link>
                     <Link href="/#topics" className="hover:text-[#23787B] transition">
                         Topics
@@ -76,7 +85,14 @@ export default function Navbar() {
                         onClick={() => setMobileMenuOpen(false)}
                         className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F3F7F6]"
                     >
-                        Latest Issues
+                        About Us
+                    </Link>
+                    <Link
+                        href="/"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-[#F3F7F6]"
+                    >
+                        Policy
                     </Link>
                     <Link
                         href="/#topics"

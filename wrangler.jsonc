@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whatsappmessage",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "nodejs_compat_populate_process_env"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "sherreview.live",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.sherreview.live",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://hlboejjvgneirrwddrtz.supabase.co",
+    "APP_URL": "https://sherreview.live",
+    "GOOGLE_REDIRECT_URI": "https://sherreview.live/api/auth/google/callback"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *" // Example: runs every 15 minutes (in UTC)
+    ]
+  }
+}
