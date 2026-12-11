@@ -9,53 +9,7 @@ const FALLBACK_IMAGE = "https://unsplash.com";
 export default function ControlPanelPage() {
     const [articles, setArticles] = useState<Article[]>(INITIAL_ARTICLES);
     const [view, setView] = useState<"list" | "editor">("list");
-
-    // Editor State
-    const [title, setTitle] = useState("");
-    const [summary, setSummary] = useState("");
     const [coverImage, setCoverImage] = useState("");
-    const [topic, setTopic] = useState("Tech Culture");
-    const [status, setStatus] = useState<"Draft" | "Scheduled" | "Published">("Draft");
-    const [publishDate, setPublishDate] = useState("2027-01-15");
-    const [takeawayText, setTakeawayText] = useState("");
-    const [content, setContent] = useState("");
-
-    const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
-    const estimatedReadTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
-
-    const handleSave = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!title.trim()) return;
-
-        const newArticle: Article = {
-            id: Date.now().toString(),
-            slug: title
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/(^-|-$)/g, ""),
-            title,
-            summary,
-            coverImage: coverImage.trim() || FALLBACK_IMAGE,
-            topic,
-            readTime: estimatedReadTime,
-            publishedAt: publishDate,
-            status,
-            takeaways: takeawayText
-            .split("\n")
-            .map((t) => t.trim())
-            .filter(Boolean),
-            content,
-        };
-
-        setArticles([newArticle, ...articles]);
-        setTitle("");
-        setSummary("");
-        setCoverImage("");
-        setTakeawayText("");
-        setContent("");
-        setView("list");
-    };
-
     return (
         <div className="min-h-screen bg-[#FAFAFA] text-[#1E293B]">
             {/* Studio Top Bar */}
@@ -167,7 +121,7 @@ export default function ControlPanelPage() {
                     </>
                 ) : (
                     /* Distraction-Free Split Editor */
-                    <form onSubmit={handleSave} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <form className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                         {/* Left Writing Canvas (8 cols) */}
                         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8">
                             <div>
@@ -177,8 +131,7 @@ export default function ControlPanelPage() {
                                 <input
                                     type="text"
                                     required
-                                    value={title}
-                                    onChange={(e) => setTitle(e.target.value)}
+                                    name="title"
                                     placeholder="Enter a crisp, clear headline..."
                                     className="mt-1.5 w-full border-b border-slate-200 pb-2 text-2xl font-bold text-slate-900 placeholder:text-slate-300 focus:border-[#23787B] focus:outline-none"
                                 />
@@ -191,8 +144,7 @@ export default function ControlPanelPage() {
                                 <textarea
                                     rows={2}
                                     required
-                                    value={summary}
-                                    onChange={(e) => setSummary(e.target.value)}
+                                    name="summary"
                                     placeholder="What is the core takeaway for busy readers?"
                                     className="mt-1.5 w-full rounded-xl border border-slate-200 p-3 text-sm text-slate-700 focus:border-[#23787B] focus:outline-none"
                                 />
@@ -204,27 +156,17 @@ export default function ControlPanelPage() {
                                 </label>
                                 <textarea
                                     rows={3}
-                                    value={takeawayText}
-                                    onChange={(e) => setTakeawayText(e.target.value)}
+                                    name="keys"
                                     placeholder={"First key insight\nSecond key insight"}
                                     className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F3F7F6]/60 p-3 text-sm text-slate-700 focus:border-[#23787B] focus:outline-none"
                                 />
                             </div>
 
                             <div>
-                                <div className="flex items-center justify-between">
-                                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                        Article Body (Markdown / Plain Text)
-                                    </label>
-                                    <span className="text-xs text-slate-400">
-                                        {wordCount} words • {estimatedReadTime}
-                                    </span>
-                                </div>
                                 <textarea
                                     rows={12}
                                     required
-                                    value={content}
-                                    onChange={(e) => setContent(e.target.value)}
+                                    name="content"
                                     placeholder="Write with clarity and calm precision..."
                                     className="mt-1.5 w-full rounded-xl border border-slate-200 p-4 text-base leading-relaxed text-slate-800 focus:border-[#23787B] focus:outline-none"
                                 />
@@ -240,8 +182,7 @@ export default function ControlPanelPage() {
                                     <label className="block text-xs font-medium text-slate-600">Cover Image URL</label>
                                     <input
                                         type="url"
-                                        value={coverImage}
-                                        onChange={(e) => setCoverImage(e.target.value)}
+                                        name="imageUrl"
                                         placeholder="https://unsplash.com..."
                                         className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#23787B] focus:outline-none"
                                     />
@@ -253,10 +194,7 @@ export default function ControlPanelPage() {
                                 <div>
                                     <label className="block text-xs font-medium text-slate-600">Status</label>
                                     <select
-                                        value={status}
-                                        onChange={(e) =>
-                                            setStatus(e.target.value as "Draft" | "Scheduled" | "Published")
-                                        }
+                                        name="status"
                                         className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#23787B] focus:outline-none"
                                     >
                                         <option value="Draft">Draft</option>
@@ -269,8 +207,7 @@ export default function ControlPanelPage() {
                                     <label className="block text-xs font-medium text-slate-600">Release Date</label>
                                     <input
                                         type="date"
-                                        value={publishDate}
-                                        onChange={(e) => setPublishDate(e.target.value)}
+                                        name="releaseDate"
                                         className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#23787B] focus:outline-none"
                                     />
                                 </div>
@@ -278,8 +215,7 @@ export default function ControlPanelPage() {
                                 <div>
                                     <label className="block text-xs font-medium text-slate-600">Topic Tag</label>
                                     <select
-                                        value={topic}
-                                        onChange={(e) => setTopic(e.target.value)}
+                                        name="topicTag"
                                         className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#23787B] focus:outline-none"
                                     >
                                         <option value="Tech Culture">Tech Culture</option>
@@ -309,16 +245,6 @@ export default function ControlPanelPage() {
                                             alt="Cover preview"
                                             className="h-full w-full object-cover"
                                         />
-                                    </div>
-                                    <div className="p-4">
-                                        <p className="text-[11px] font-semibold text-[#7CB342]">zennest.in • {topic}</p>
-                                        <p className="mt-1 line-clamp-2 text-sm font-bold text-slate-900">
-                                            {title || "Your article headline will appear here"}
-                                        </p>
-                                        <p className="mt-1 line-clamp-2 text-xs text-slate-500">
-                                            {summary ||
-                                                "Your 2-sentence summary preview for WhatsApp and LinkedIn shares."}
-                                        </p>
                                     </div>
                                 </div>
                             </div>
