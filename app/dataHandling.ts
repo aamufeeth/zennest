@@ -1,5 +1,4 @@
 import { supabase } from "@/lib/db";
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 type ActionState = {
@@ -31,28 +30,37 @@ export async function SaveData(
     !topicTag
   ) {
     console.log({ success: false, message: "All fields are required." });
-  }
-  try {
-    //   await sql`
-    //   INSERT INTO alert_recipients (client_id, recipient_name, phone_number, is_enabled, branch_id)
-    //   VALUES (1, ${manager}, ${phone}, true, ${branch})
-    // `;
-    const { error } = await supabase.from("zen_content").insert({
-      headline: headline,
-      summary: summary,
-      keys: keys,
-      content: content,
-      imageUrl: imageUrl,
-      status: status,
-      releaseDate: releaseDate,
-      topicTag: topicTag
-    });
-    revalidatePath("/");
-    redirect("/");
-  } catch (error: any) {
-    return {
-      success: false,
-      message: "Failed to save data. Check that the code exists.",
-    };
+    return null;
+  } else {
+    try {
+      const { data, error } = await supabase
+        .from("zen_content")
+        .insert([
+          {
+            headline: headline,
+            summary: summary,
+            keys: keys,
+            content: content,
+            imageUrl: imageUrl,
+            status: status,
+            releaseDate: releaseDate,
+            topicTag: topicTag,
+          },
+        ])
+        .select();
+      if (error) {
+        console.error("Supabase Insert Error:", error);
+        alert(`Failed to save: ${error.message}`);
+      }
+
+      console.log("Inserted row:", data);
+      alert("Article saved to database!");
+      redirect("/");
+    } catch (error: any) {
+      return {
+        success: false,
+        message: "Failed to save data. Check that the code exists.",
+      };
+    }
   }
 }

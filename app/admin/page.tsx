@@ -1,6 +1,7 @@
 "use client";
 
-import {useState} from "react";
+import {useState, useActionState} from "react";
+import {SaveData} from "../dataHandling";
 import Link from "next/link";
 import {INITIAL_ARTICLES, Article} from "@/lib/mockData";
 
@@ -10,6 +11,7 @@ export default function ControlPanelPage() {
     const [articles, setArticles] = useState<Article[]>(INITIAL_ARTICLES);
     const [view, setView] = useState<"list" | "editor">("list");
     const [coverImage, setCoverImage] = useState("");
+    const [state, formAction, isPending] = useActionState(SaveData, null);
     return (
         <div className="min-h-screen bg-[#FAFAFA] text-[#1E293B]">
             {/* Studio Top Bar */}
@@ -121,7 +123,7 @@ export default function ControlPanelPage() {
                     </>
                 ) : (
                     /* Distraction-Free Split Editor */
-                    <form className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <form action={formAction} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                         {/* Left Writing Canvas (8 cols) */}
                         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-8">
                             <div>
