@@ -1,21 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "whatsappmessage",
-  "main": "worker.ts",
-  "compatibility_date": "2026-12-01",
+  "name": "zennest",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-12-30",
   "compatibility_flags": [
     "nodejs_compat",
-    "nodejs_compat_populate_process_env"
+    "global_fetch_strictly_public"
   ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  },
-  "routes": [
-  ],
-  "triggers": {
-    "crons": [
-      "*/5 * * * *" // Example: runs every 15 minutes (in UTC)
-    ]
   }
 }
