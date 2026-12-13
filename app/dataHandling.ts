@@ -1,12 +1,11 @@
+"use server"
 import { supabase } from "@/lib/db";
 import { redirect } from "next/navigation";
-
 type ActionState = {
   error?: string;
   message?: string;
   success?: boolean;
 } | null;
-
 export async function SaveData(
   prevState: ActionState,
   formData: FormData
@@ -19,12 +18,11 @@ export async function SaveData(
   const status = (formData.get("status") as string)?.trim();
   const releaseDate = (formData.get("releaseDate") as string)?.trim();
   const topicTag = (formData.get("topicTag") as string)?.trim();
+  console.log(headline, summary, keys, content, imageUrl, status, releaseDate, topicTag)
   if (
     !headline ||
     !summary ||
-    !keys ||
     !content ||
-    !imageUrl ||
     !status ||
     !releaseDate ||
     !topicTag
